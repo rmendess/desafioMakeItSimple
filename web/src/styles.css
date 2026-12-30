@@ -117,7 +117,8 @@ header {
   margin-bottom: 24px;
 }
 
-header .link {
+header .link,
+li .link {
   width: auto;
   margin: 0;
 }
@@ -168,6 +169,7 @@ li {
 }
 
 li div {
+  flex: 1;
   display: grid;
   gap: 4px;
 }
@@ -180,4 +182,9 @@ li span {
 
 .wide > .error {
   margin-bottom: 24px;
+}
+
+li .link {
+  padding: 0;
+  color: var(--error);
 }

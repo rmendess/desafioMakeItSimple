@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { WeatherService } from '../weather/weather.service.js';
 import { RecordsRepository, type SavedRecord } from './records.repository.js';
 
@@ -16,5 +16,10 @@ export class RecordsService {
 
   list(userId: string): Promise<SavedRecord[]> {
     return this.records.findByUser(userId);
+  }
+
+  async delete(userId: string, id: string): Promise<void> {
+    const deleted = await this.records.deleteByUser(userId, id);
+    if (!deleted) throw new NotFoundException('Registro não encontrado');
   }
 }

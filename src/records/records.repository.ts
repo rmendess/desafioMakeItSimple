@@ -26,6 +26,11 @@ export class RecordsRepository {
     return records.map((record) => this.toSavedRecord(record));
   }
 
+  async deleteByUser(userId: string, id: string): Promise<boolean> {
+    const result = await this.records.deleteOne({ _id: id, userId });
+    return result.deletedCount === 1;
+  }
+
   private toSavedRecord(record: HydratedDocument<WeatherRecord>): SavedRecord {
     return {
       id: record.id,

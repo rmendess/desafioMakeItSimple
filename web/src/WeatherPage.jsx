@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getWeather, listRecords, saveRecord } from './api.js';
+import { deleteRecord, getWeather, listRecords, saveRecord } from './api.js';
 
 export default function WeatherPage({ token, onLogout }) {
   const [city, setCity] = useState('');
@@ -40,6 +40,14 @@ export default function WeatherPage({ token, onLogout }) {
       const record = await saveRecord(token, result.search);
       setRecords([record, ...records]);
       setSaved(true);
+    });
+  }
+
+  function handleDelete(record) {
+    if (!window.confirm(`Excluir ${placeName(record)} do histórico?`)) return;
+    run(async () => {
+      await deleteRecord(token, record.id);
+      setRecords(records.filter((item) => item.id !== record.id));
     });
   }
 
@@ -103,6 +111,15 @@ export default function WeatherPage({ token, onLogout }) {
                 <small>Salvo em {formatDate(record.createdAt)}</small>
               </div>
               <span>{formatTemperature(record)}</span>
+              <button
+                type="button"
+                className="link"
+                aria-label={`Excluir ${placeName(record)}`}
+                onClick={() => handleDelete(record)}
+                disabled={loading}
+              >
+                Excluir
+              </button>
             </li>
           ))}
         </ul>

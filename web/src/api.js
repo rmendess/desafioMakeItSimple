@@ -49,3 +49,7 @@ export function saveRecord(token, city) {
 export function listRecords(token) {
   return request('/records', { token });
 }
+
+export function deleteRecord(token, id) {
+  return request(`/records/${id}`, { method: 'DELETE', token });
+}

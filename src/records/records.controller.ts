@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  Post,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -8,6 +16,7 @@ import {
 import { CurrentUserId } from '../auth/current-user-id.decorator.js';
 import { type CityInput, cityInputSchema } from '../weather/weather.schemas.js';
 import type { SavedRecord } from './records.repository.js';
+import { recordIdSchema } from './records.schemas.js';
 import { RecordsService } from './records.service.js';
 
 @ApiTags('Histórico')
@@ -34,5 +43,18 @@ export class RecordsController {
   @ApiResponse({ status: 200, description: 'Do mais novo ao mais antigo' })
   list(@CurrentUserId() userId: string): Promise<SavedRecord[]> {
     return this.records.list(userId);
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  @ApiOperation({ summary: 'Exclui um registro do histórico' })
+  @ApiResponse({ status: 204, description: 'Registro excluído' })
+  @ApiResponse({ status: 400, description: 'Id inválido' })
+  @ApiResponse({ status: 404, description: 'Registro não encontrado' })
+  delete(
+    @CurrentUserId() userId: string,
+    @Param('id', { schema: recordIdSchema }) id: string,
+  ): Promise<void> {
+    return this.records.delete(userId, id);
   }
 }

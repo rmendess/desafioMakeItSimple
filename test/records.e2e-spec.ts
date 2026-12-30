@@ -48,6 +48,10 @@ describe('/records', () => {
     request(app.getHttpServer())
       .get('/records')
       .set('Authorization', `Bearer ${token}`);
+  const remove = (token: string, id: string) =>
+    request(app.getHttpServer())
+      .delete(`/records/${id}`)
+      .set('Authorization', `Bearer ${token}`);
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -110,9 +114,27 @@ describe('/records', () => {
     expect(await records.countDocuments()).toBe(0);
   });
 
+  it('exclui um registro do próprio usuário', async () => {
+    const { body } = await save(ana.token, { city: 'Recife' });
+    await remove(ana.token, body.id).expect(204);
+    expect((await list(ana.token)).body).toEqual([]);
+    await remove(ana.token, body.id).expect(404);
+  });
+
+  it('não exclui o registro de outra pessoa', async () => {
+    const { body } = await save(bruno.token, { city: 'Natal' });
+    await remove(ana.token, body.id).expect(404);
+    expect((await list(bruno.token)).body).toHaveLength(1);
+  });
+
+  it('responde 400 para um id inválido', async () => {
+    await remove(ana.token, 'abc').expect(400);
+  });
+
   it('exige token', async () => {
     const http = request(app.getHttpServer());
     await http.get('/records').expect(401);
+    await http.delete('/records/6b33033f6f1936dcf5d47fb7').expect(401);
     await http.post('/records').send({ city: 'Recife' }).expect(401);
   });
 });

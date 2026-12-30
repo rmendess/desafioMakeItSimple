@@ -1,0 +1,107 @@
+:root {
+  --ink: #17324d;
+  --muted: #55697d;
+  --line: #c5d3df;
+  --accent: #14618f;
+  --error: #a32020;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: #e6eff5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 10vh 16px 48px;
+}
+
+.card {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+p {
+  margin: 8px 0 24px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input,
+button {
+  font: inherit;
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 0 12px;
+  color: inherit;
+  border: 1px solid var(--line);
+}
+
+button {
+  padding: 0 20px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0f4d73;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 3px solid #7db8dc;
+  outline-offset: 2px;
+}
+
+.link {
+  width: 100%;
+  margin-top: 8px;
+  color: var(--accent);
+  background: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  background: none;
+}
+
+small {
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  color: var(--error);
+}

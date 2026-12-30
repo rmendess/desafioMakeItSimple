@@ -4,6 +4,13 @@ API REST com autenticação que consulta o clima atual de uma cidade e guarda um
 
 **Tecnologias:** NestJS, TypeScript, MongoDB, Zod, JWT, Argon2id, Swagger e React.
 
+## Projeto publicado
+
+- Site: https://diario-do-clima.vercel.app
+- Documentação da API (Swagger): https://desafio-make-it-simple.vercel.app/docs
+
+A API e o front-end estão na Vercel, em dois projetos, e o banco está no MongoDB Atlas.
+
 ## API pública escolhida: Open-Meteo
 
 Escolhi a [Open-Meteo](https://open-meteo.com/) pelo tema: o Brasil vem enfrentando altas temperaturas, associadas ao El Niño, e guardar o clima de cada pesquisa permite acompanhar isso ao longo do tempo.

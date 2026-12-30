@@ -105,3 +105,79 @@ small {
   margin: 0;
   color: var(--error);
 }
+
+.wide {
+  max-width: 640px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+header .link {
+  width: auto;
+  margin: 0;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.search {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.result {
+  margin: 24px 0;
+  padding: 24px;
+  background: #e6eff5;
+  border-radius: 8px;
+}
+
+.result p {
+  margin: 0 0 16px;
+}
+
+.result .temperature {
+  margin: 8px 0;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+li div {
+  display: grid;
+  gap: 4px;
+}
+
+li span {
+  font-size: 1.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wide > .error {
+  margin-bottom: 24px;
+}

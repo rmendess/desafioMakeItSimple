@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AuthPage from './AuthPage.jsx';
+import WeatherPage from './WeatherPage.jsx';
 
 const TOKEN_KEY = 'token';
 
@@ -18,13 +19,5 @@ export default function App() {
 
   if (!token) return <AuthPage onLogin={handleLogin} />;
 
-  return (
-    <main className="card">
-      <h1>Você entrou</h1>
-      <p>A tela do clima vem na próxima parte.</p>
-      <button type="button" onClick={handleLogout}>
-        Sair
-      </button>
-    </main>
-  );
+  return <WeatherPage token={token} onLogout={handleLogout} />;
 }

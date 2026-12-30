@@ -16,7 +16,9 @@ async function request(path, { method = 'GET', body, token } = {}) {
 
   const data = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error(data?.error ?? 'Algo deu errado. Tente de novo.');
+    const error = new Error(data?.error ?? 'Algo deu errado. Tente de novo.');
+    error.status = response.status;
+    throw error;
   }
   return data;
 }
@@ -34,4 +36,16 @@ export async function login(email, password) {
     body: { email, password },
   });
   return accessToken;
+}
+
+export function getWeather(token, city) {
+  return request(`/weather?city=${encodeURIComponent(city)}`, { token });
+}
+
+export function saveRecord(token, city) {
+  return request('/records', { method: 'POST', body: { city }, token });
+}
+
+export function listRecords(token) {
+  return request('/records', { token });
 }

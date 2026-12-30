@@ -5,6 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module.js';
 import { validationPipe } from './common/validation.pipe.js';
 import { envSchema, type Env } from './config/env.schema.js';
+import { RecordsModule } from './records/records.module.js';
 import { WeatherModule } from './weather/weather.module.js';
 
 @Module({
@@ -20,6 +21,7 @@ import { WeatherModule } from './weather/weather.module.js';
     }),
     AuthModule,
     WeatherModule,
+    RecordsModule,
   ],
   providers: [{ provide: APP_PIPE, useValue: validationPipe }],
 })

@@ -1,8 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_PIPE } from '@nestjs/core';
 import { MongooseModule } from '@nestjs/mongoose';
+import { AuthModule } from './auth/auth.module.js';
+import { validationPipe } from './common/validation.pipe.js';
 import { envSchema, type Env } from './config/env.schema.js';
-import { UsersModule } from './users/users.module.js';
 
 @Module({
   imports: [
@@ -15,7 +17,8 @@ import { UsersModule } from './users/users.module.js';
         retryAttempts: 2,
       }),
     }),
-    UsersModule,
+    AuthModule,
   ],
+  providers: [{ provide: APP_PIPE, useValue: validationPipe }],
 })
 export class AppModule {}

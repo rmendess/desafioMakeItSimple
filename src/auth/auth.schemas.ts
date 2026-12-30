@@ -14,4 +14,13 @@ export const registerSchema = z.object({
     .max(128, 'A senha deve ter no máximo 128 caracteres'),
 });
 
+export const loginSchema = z.object({
+  email,
+  password: z
+    .string('Informe a senha')
+    .min(1, 'Informe a senha')
+    .max(128, 'A senha deve ter no máximo 128 caracteres'),
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
+export type LoginInput = z.infer<typeof loginSchema>;

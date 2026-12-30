@@ -8,6 +8,8 @@ export const envSchema = z.object({
       /^mongodb(\+srv)?:\/\//,
       'deve começar com mongodb:// ou mongodb+srv://',
     ),
+  JWT_SECRET: z.string().min(32, 'deve ter pelo menos 32 caracteres'),
+  JWT_EXPIRES_IN_SECONDS: z.coerce.number().int().positive().default(3600),
 });
 
 export type Env = z.infer<typeof envSchema>;
